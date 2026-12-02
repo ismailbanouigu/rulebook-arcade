@@ -1,0 +1,6 @@
+{
+  "name": "rulebook-arcade",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

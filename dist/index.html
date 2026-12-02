@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Describe a grid puzzle, play a solver-verified level, and share it.">
+  <meta name="theme-color" content="#111322">
+  <title>Rulebook Arcade</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="wordmark" href="./">RULEBOOK<span>ARCADE</span></a>
+    <polli-connect budget="0.2" expiry="1" models="text" hide-buy-pollen></polli-connect>
+  </header>
+  <main class="layout">
+    <aside class="studio" aria-labelledby="studio-title">
+      <h1 id="studio-title">Create a puzzle</h1>
+      <form id="forge">
+        <label for="idea">Describe the game you want to play</label>
+        <textarea id="idea" name="idea" rows="4" minlength="10" maxlength="320" required placeholder="A lunar courier must push a package into a dock, grab a lost transmission, and reach the airlock."></textarea>
+        <button class="primary" id="make" type="submit">Generate level</button>
+        <p class="muted">Generation uses your Pollinations balance. You can play and share any verified level without signing in.</p>
+        <p id="forge-status" class="forge-status" role="status"></p>
+      </form>
+      <h2>Try a demo</h2>
+      <div class="demos" id="demos"></div>
+      <a class="credit" href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener noreferrer">
+        <img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" width="146" alt="Made with Pollinations.ai">
+      </a>
+    </aside>
+    <section class="game" aria-labelledby="level-title">
+      <header class="level-head">
+        <div><h2 id="level-title"></h2><p id="story"></p></div>
+        <div class="stats">
+          <span title="Fewest possible moves" id="par"></span>
+          <span id="counter"></span>
+        </div>
+      </header>
+      <div class="playfield">
+        <div id="board" tabindex="0" role="group" aria-label="Puzzle board" aria-describedby="board-help"></div>
+        <div id="legend" class="legend" aria-label="Objectives"></div>
+      </div>
+      <div class="game-footer">
+        <div>
+          <p id="board-help">Use arrow keys on the board, or tap the direction buttons.</p>
+          <p id="game-status" class="game-status" role="status"></p>
+        </div>
+        <div id="directions" class="directions" aria-label="Move"></div>
+        <div class="tools">
+          <button id="undo" type="button">Undo</button>
+          <button id="hint" type="button">Hint</button>
+          <button id="reset" type="button">Restart</button>
+          <button id="share" type="button">Copy link</button>
+        </div>
+        <input id="share-link" type="url" readonly aria-label="Shareable level link" hidden>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
